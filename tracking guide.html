@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tracking Guide | UDP Logistics</title>
+    <link rel="stylesheet" href="styles.css"> <!-- Reuse your existing CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">UDP Logistics</div>
+            <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">☰</div>
+        </nav>
+    </header>
+
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <h1>Shipment Tracking Guide</h1>
+            <p>Learn how to easily track your shipments with UDP Logistics</p>
+        </div>
+    </section>
+
+    <section class="guide-section">
+        <div class="container">
+            <h2>How to Track Your Shipment</h2>
+            <p>Follow these simple steps to stay updated on your package's journey:</p>
+
+            <div class="steps-grid">
+                <div class="step">
+                    <i class="fas fa-receipt"></i>
+                    <h3>Step 1: Receive Your Tracking Number</h3>
+                    <p>After booking, you'll get a unique tracking number via email or in your customer portal</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-laptop"></i>
+                    <h3>Step 2: Visit Our Tracking Page</h3>
+                    <p>Go to the homepage and scroll to the "Track Your Shipment" section or use the direct link</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-search"></i>
+                    <h3>Step 3: Enter Your Tracking Number</h3>
+                    <p>Type or paste your tracking number (e.g., GLX12345) and click "Track"</p>
+                </div>
+                <div class="step">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <h3>Step 4: View Real-Time Updates</h3>
+                    <p>See live status, location, and estimated delivery time</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="guide-section status-bg">
+        <div class="container">
+            <h2>Understanding Tracking Statuses</h2>
+            <p>Here are the common statuses you'll see and what they mean:</p>
+
+            <div class="status-list">
+                <div class="status-item">
+                    <span class="status-icon completed"><i class="fas fa-check"></i></span>
+                    <div>
+                        <strong>Order Placed</strong>
+                        <p>Your shipment has been booked in our system</p>
+                    </div>
+                </div>
+                <div class="status-item">
+                    <span class="status-icon completed"><i class="fas fa-warehouse"></i></span>
+                    <div>
+                        <strong>Picked Up</strong>
+                        <p>Collected from the origin warehouse or sender</p>
+                    </div>
+                </div>
+                <div class="status-item">
+                    <span class="status-icon in-progress"><i class="fas fa-truck-loading"></i></span>
+                    <div>
+                        <strong>In Transit</strong>
+                        <p>On its way to the destination – updates occur at major hubs</p>
+                    </div>
+                </div>
+                <div class="status-item">
+                    <span class="status-icon in-progress"><i class="fas fa-truck"></i></span>
+                    <div>
+                        <strong>Out for Delivery</strong>
+                        <p>With the local delivery team – arriving today</p>
+                    </div>
+                </div>
+                <div class="status-item">
+                    <span class="status-icon delivered"><i class="fas fa-box-open"></i></span>
+                    <div>
+                        <strong>Delivered</strong>
+                        <p>Successfully delivered and signed for</p>
+                    </div>
+                </div>
+            </div>
+
+            <grok-card data-id="c018c3" data-type="image_card"></grok-card>
+
+
+
+            <grok-card data-id="fc6aa8" data-type="image_card"></grok-card>
+
+
+
+            <grok-card data-id="6a56e3" data-type="image_card"></grok-card>
+
+        </div>
+    </section>
+
+    <section class="guide-section">
+        <div class="container">
+            <h2>Quick Tracking Demo</h2>
+            <p>Try it now with a sample tracking number: <strong>GLX12345</strong> or <strong>GLX67890</strong></p>
+            <div class="tracking-form">
+                <input type="text" id="tracking-number" placeholder="Enter Tracking Number">
+                <button id="track-btn">Track</button>
+            </div>
+            <div id="tracking-result" class="tracking-result hidden">
+                <h3>Shipment Status</h3>
+                <div id="status-steps"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="guide-section tips-bg">
+        <div class="container">
+            <h2>Helpful Tips</h2>
+            <ul class="tips-list">
+                <li>Enable email/SMS notifications in your account for instant updates</li>
+                <li>Tracking updates may take 24-48 hours after pickup</li>
+                <li>For international shipments, customs clearance can add temporary delays</li>
+                <li>Contact support if status hasn't updated in over 5 days</li>
+            </ul>
+        </div>
+    </section>
+
+<footer class="footer">
+    <div class="footer-resources">
+        <div class="resources-column">
+            <h4>Company</h4>
+            <ul>
+                <li><a href="careers.html">Careers</a></li>
+                <li><a href="tracking guide.html">tracking Guide</a></li>
+                <li><a href="shipping-terms.html">Shipping Terms</a></li>
+            </ul>
+        </div>
+        <div class="resources-column">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div class="resources-column">
+            <h4>Resources</h4>
+            <ul>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="terms.html">Terms of Service</a></li>
+                <li><a href="cert.html">Certifications</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </div>
+    </div>
+    <p>&copy; 2025 UDP Logistics. All rights reserved</p>
+</footer>
+    <script src="script.js"></script>
+    </body>
+    
+    </html>

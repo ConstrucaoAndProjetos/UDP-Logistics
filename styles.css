@@ -1,0 +1,718 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    line-height: 1.6;
+    color: #333;
+    padding-top: 80px;
+    /* Adjust if your navbar height changes - prevents overlap */
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: #003366;
+    color: white;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: background 0.3s;
+}
+
+.navbar.scrolled {
+    background: rgba(0, 51, 102, 0.95);
+    /* Optional: slight transparency change on scroll */
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #ff6600;
+}
+
+.hamburger {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+}
+
+section {
+    padding: 5rem 5%;
+    text-align: center;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.service-card {
+    background: #f9f9f9;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.service-card i {
+    font-size: 3rem;
+    color: #003366;
+    margin-bottom: 1rem;
+}
+
+.tracking-form {
+    margin: 2rem 0;
+}
+
+.tracking-form input {
+    padding: 1rem;
+    width: 300px;
+    margin-right: 1rem;
+}
+
+.tracking-form button {
+    padding: 1rem 2rem;
+    background: #003366;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#status-steps {
+    margin-top: 2rem;
+    text-align: left;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.status-step {
+    padding: 1rem;
+    background: #eef;
+    margin: 0.5rem 0;
+    border-left: 5px solid #003366;
+}
+
+.completed {
+    background: #d4edda;
+    border-left-color: #28a745;
+}
+
+#quote-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    max-width: 800px;
+    margin: 2rem auto;
+}
+
+#quote-form input,
+#quote-form select {
+    padding: 1rem;
+}
+
+#quote-form button {
+    background: #ff6600;
+    color: white;
+    border: none;
+    padding: 1rem;
+    grid-column: span 2;
+    cursor: pointer;
+}
+
+#quote-result {
+    font-size: 1.5rem;
+    margin-top: 2rem;
+    color: #003366;
+}
+
+.testimonial-carousel {
+    max-width: 800px;
+    margin: 2rem auto;
+    position: relative;
+}
+
+.testimonial {
+    display: none;
+    font-style: italic;
+}
+
+.testimonial.active {
+    display: block;
+}
+
+.contact {
+    background: #f1f1f1;
+    padding: 5rem 5%;
+    text-align: center;
+}
+
+.contact-info p {
+    font-size: 1.2rem;
+    margin: 1rem 0;
+}
+
+.map {
+    padding: 0 5% 5rem;
+}
+
+.hidden {
+    display: none;
+}
+
+/* Hero Slider */
+.hero-slider {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+    margin-top: -80px;
+    /* Pulls hero up to cover the body padding */
+}
+
+.slides-container {
+    position: relative;
+    height: 100%;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dots-container {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 15px;
+    height: 15px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.dot.active {
+    background: white;
+}
+
+.cta-btn {
+    padding: 1rem 2.5rem;
+    background: #ff6600;
+    color: white;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.cta-btn:hover {
+    background: #e65c00;
+}
+
+/* Team Section */
+.team {
+    padding: 5rem 5%;
+    text-align: center;
+    background: #f9f9f9;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+.team-member img {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    /* Changed from cover to contain */
+    object-position: top;
+    /* Keeps the head at the top, avoids cropping forehead */
+    border-radius: 50%;
+    background-color: #f0f0f0;
+    /* Optional: light background so no harsh white gaps */
+}
+
+/* Gallery */
+.gallery {
+    padding: 5rem 5%;
+    background: #fff;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Footer */
+.footer {
+    background: #003366;
+    color: white;
+    padding: 3rem 5% 1rem;
+    text-align: left;
+}
+
+.footer-resources {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.resources-column h4 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.resources-column ul {
+    list-style: none;
+}
+
+.resources-column a {
+    color: #ddd;
+    text-decoration: none;
+    line-height: 2;
+}
+
+.resources-column a:hover {
+    color: #ff6600;
+}
+
+.footer p {
+    text-align: center;
+    border-top: 1px solid #444;
+    padding-top: 1rem;
+}
+
+/* Testimonial images */
+.testimonial img {
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    body {
+        padding-top: 70px;
+        /* Adjust for smaller navbar on mobile if needed */
+    }
+
+    .hero-slider {
+        margin-top: -70px;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #003366;
+        padding: 1rem 0;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hamburger {
+        display: block;
+    }
+}
+
+.page-hero {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://via.placeholder.com/1920x600?text=Tracking+Guide+Banner');
+    background-size: cover;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.page-hero-content h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+.guide-section {
+    padding: 4rem 0;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.step {
+    text-align: center;
+    padding: 2rem;
+    background: #f9f9f9;
+    border-radius: 10px;
+}
+
+.step i {
+    font-size: 3rem;
+    color: #003366;
+    margin-bottom: 1rem;
+}
+
+.status-list {
+    max-width: 800px;
+    margin: 3rem auto;
+}
+
+.status-item {
+    display: flex;
+    align-items: center;
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.status-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 1.5rem;
+    font-size: 1.5rem;
+    color: white;
+}
+
+.completed { background: #28a745; }
+.in-progress { background: #ff6600; }
+.delivered { background: #003366; }
+
+.tips-list {
+    max-width: 800px;
+    margin: 2rem auto;
+    text-align: left;
+    font-size: 1.1rem;
+}
+
+.tips-list li {
+    margin: 1rem 0;
+}
+
+.status-bg {
+    background: #f1f1f1;
+}
+
+.tips-bg {
+    background: #eef5ff;
+}
+
+.tracking-form, #tracking-result {
+    max-width: 600px;
+    margin: 2rem auto;
+}
+
+/* Reuse your existing tracking styles */
+
+.page-hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://via.placeholder.com/1920x600?text=Shipping+Terms+Banner');
+    background-size: cover;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+/* Accordion Styles */
+.accordion {
+    max-width: 900px;
+    margin: 3rem auto;
+}
+
+.accordion-item {
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.accordion-toggle {
+    width: 100%;
+    padding: 1.5rem;
+    background: #003366;
+    color: white;
+    text-align: left;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.accordion-toggle:hover {
+    background: #002244;
+}
+
+.accordion-content {
+    padding: 0 1.5rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+    background: #f9f9f9;
+}
+
+.accordion-content p {
+    padding: 1.5rem 0;
+}
+
+.accordion-item.active .accordion-content {
+    max-height: 200px;
+    padding: 1.5rem;
+}
+
+.accordion-item.active .fa-chevron-down {
+    transform: rotate(180deg);
+}
+
+/* Terms Grid */
+.terms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.term-card {
+    background: #f9f9f9;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+.page-hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://via.placeholder.com/1920x600?text=Join+Our+Team+Banner');
+    background-size: cover;
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.benefit {
+    text-align: center;
+    padding: 2rem;
+    background: #f9f9f9;
+    border-radius: 10px;
+}
+
+.benefit i {
+    font-size: 3rem;
+    color: #ff6600;
+    margin-bottom: 1rem;
+}
+
+.jobs-list {
+    max-width: 900px;
+    margin: 3rem auto;
+}
+
+.job-item {
+    background: white;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.apply-btn {
+    background: #003366;
+    color: white;
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+.apply-btn:hover {
+    background: #002244;
+}
+
+.application-form {
+    max-width: 700px;
+    margin: 3rem auto;
+    display: grid;
+    gap: 1rem;
+}
+
+.application-form input,
+.application-form textarea {
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.application-form button {
+    background: #ff6600;
+    color: white;
+    padding: 1rem;
+    border: none;
+    cursor: pointer;
+}
+
+#form-message {
+    margin-top: 1rem;
+    font-weight: bold;
+}
+.privacy-content {
+    line-height: 1.8;
+    text-align: left;
+}
+
+.privacy-content h2 {
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    color: #003366;
+}
+
+.privacy-content ul {
+    margin-left: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.privacy-content p {
+    margin-bottom: 1.2rem;
+}
+
+.privacy-content a {
+    color: #ff6600;
+    text-decoration: underline;
+}
+.cert-content {
+    text-align: center;
+    line-height: 1.8;
+}
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin: 4rem 0;
+}
+
+.cert-card {
+    background: #f9f9f9;
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.cert-card:hover {
+    transform: translateY(-10px);
+}
+
+.cert-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: white;
+    margin-bottom: 1.5rem;
+}
+
+.cert-card h3 {
+    color: #003366;
+    margin-bottom: 1rem;
+}
+
+.cert-note {
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background: #eef5ff;
+    border-left: 5px solid #ff6600;
+    border-radius: 8px;
+    text-align: left;
+}

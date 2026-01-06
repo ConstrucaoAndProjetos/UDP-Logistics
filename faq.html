@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ |UDP Logistics</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .accordion-item {
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .accordion-toggle {
+            width: 100%;
+            padding: 1.5rem;
+            background: #003366;
+            color: white;
+            text-align: left;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion-toggle:hover {
+            background: #002244;
+        }
+
+        .accordion-content {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            background: #f9f9f9;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 500px; /* Adjust if needed for longer content */
+            padding: 1.5rem;
+        }
+
+        .accordion-item.active .fa-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        .accordion-toggle i {
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">UDP Logistics</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">☰</div>
+        </nav>
+    </header>
+
+    <section class="page-hero">
+        <div class="page-hero-content">
+            <h1>Frequently Asked Questions</h1>
+            <p>Find answers to common questions about our logistics services</p>
+        </div>
+    </section>
+
+    <section class="guide-section faq-content">
+        <div class="container">
+            <p>Can't find what you're looking for? <a href="contact.html">Contact us</a> for personalized assistance.
+            </p>
+
+            <div class="accordion">
+                <div class="accordion-item">
+                    <button class="accordion-toggle">What services do you offer? <i
+                            class="fas fa-chevron-down"></i></button>
+                    <div class="accordion-content">
+                        <p>We provide road freight, air and sea cargo forwarding, warehousing, customs clearance and
+                            door-to-door delivery across Nigeria and internationally</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-toggle">How can I track my shipment? <i
+                            class="fas fa-chevron-down"></i></button>
+                    <div class="accordion-content">
+                        <p>Use your tracking number on our homepage or visit the <a href="tracking-guide.html">Tracking
+                                Guide</a> for step-by-step instructions. You'll receive real-time updates via email/SMS
+                        </p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-toggle">How do I get a shipping quote? <i
+                            class="fas fa-chevron-down"></i></button>
+                    <div class="accordion-content">
+                        <p>Fill out the quote form on our homepage or contact us directly with details (origin,
+                            destination, weight, dimensions). Quotes are free and provided within hours</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-toggle">What items are prohibited from shipping? <i
+                            class="fas fa-chevron-down"></i></button>
+                    <div class="accordion-content">
+                        <p>Hazardous materials, illegal goods, live animals and perishables without special
+                            arrangements. See our <a href="terms.html">Terms of Service</a> for the full list</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-toggle">Do you offer insurance for shipments? <i
+                            class="fas fa-chevron-down"></i></button>
+                    <div class="accordion-content">
+                        <p>Basic coverage is included. Additional insurance is available upon request for high-value
+                            items</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-toggle">How long does delivery take? <i
+                            class="fas fa-chevron-down"></i></button>
+                    <div class="accordion-content">
+                        <p>Typically 1-3 days for major cities, 3-7 days for remote areas. International deliveries vary
+                            by destination and mode</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-toggle">What payment methods do you accept? <i
+                            class="fas fa-chevron-down"></i></button>
+                    <div class="accordion-content">
+                        <p>Bank transfers, mobile money and major cards. Full payment is required before dispatch
+                            unless credit terms are agreed</p>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <button class="accordion-toggle">How do I file a claim for lost or damaged goods? <i
+                            class="fas fa-chevron-down"></i></button>
+                    <div class="accordion-content">
+                        <p>Contact us within 7 days with photos and details. We will guide you through the process as
+                            outlined in our Terms</p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-resources">
+            <div class="resources-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="careers.html">Careers</a></li>
+                    <li><a href="tracking-guide.html">Tracking Guide</a></li>
+                    <li><a href="shipping-terms.html">Shipping Terms</a></li>
+                </ul>
+            </div>
+            <div class="resources-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="resources-column">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms of Service</a></li>
+                    <li><a href="cert.html">Certifications</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                </ul>
+            </div>
+        </div>
+        <p>&copy; 2025 UDP Logistics. All rights reserved</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <script>
+        document.querySelectorAll('.accordion-toggle').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
